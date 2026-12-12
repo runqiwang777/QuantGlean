@@ -10,7 +10,7 @@ QuantGlean is a research skill and analysis workflow. It is not a trading system
 | --- | --- |
 | [`SKILL.md`](SKILL.md) | The skill: analysis instructions for reading a quantitative research report. Translations: [`SKILL_CN.md`](SKILL_CN.md), [`SKILL_JA.md`](SKILL_JA.md), [`SKILL_KO.md`](SKILL_KO.md). |
 | [`README.md`](README.md) | Project overview. Translations: [`README_CN.md`](README_CN.md), [`README_JA.md`](README_JA.md), [`README_KO.md`](README_KO.md). |
-| [`templates/`](templates/) | The reusable Alpha Hypothesis Card ([`alpha-hypothesis.md`](templates/alpha-hypothesis.md)) and its Chinese, Japanese, and Korean versions. |
+| [`templates/`](templates/) | The reusable two-layer research note skeleton ([`research-note.md`](templates/research-note.md)) and the Alpha Hypothesis Card ([`alpha-hypothesis.md`](templates/alpha-hypothesis.md)) with its Chinese, Japanese, and Korean versions. |
 | [`examples/aqr-century-trend-following/`](examples/aqr-century-trend-following/) | The reviewed worked example: [`README.md`](examples/aqr-century-trend-following/README.md), [`README_CN.md`](examples/aqr-century-trend-following/README_CN.md), and [`SOURCE.md`](examples/aqr-century-trend-following/SOURCE.md) (source version and evidence map). |
 | [`site/`](site/) | Source of the buildless interactive demo: `index.html`, `app.js`, `locales.js`, `styles.css`, and [`README.md`](site/README.md). |
 | [`scripts/`](scripts/) | [`build-demo.mjs`](scripts/build-demo.mjs) builds the demo into `_site/`; [`demo-build.test.mjs`](scripts/demo-build.test.mjs) is its smoke test. |
@@ -63,6 +63,7 @@ Note: [`pages.yml`](.github/workflows/pages.yml) runs on pushes to `main` (for c
 
 - [README](README.md) ([简体中文](README_CN.md) · [日本語](README_JA.md) · [한국어](README_KO.md))
 - [Skill instructions](SKILL.md)
+- [Research note skeleton](templates/research-note.md)
 - [Alpha Hypothesis Card template](templates/alpha-hypothesis.md)
 - [Worked example](examples/aqr-century-trend-following/README.md) and its [source and evidence map](examples/aqr-century-trend-following/SOURCE.md)
 - [Demo site notes](site/README.md)
