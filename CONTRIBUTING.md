@@ -55,7 +55,13 @@ The live demo is at <https://runqiwang777.github.io/QuantGlean/>. See [`site/REA
    It rebuilds `_site/` and checks that `index.html`, `app.js`, `styles.css`, `locales.js`, `assets/QuantGlean.png`, and `.nojekyll` are present.
 
 2. If you changed `site/` or `scripts/`, preview the demo using the [steps above](#preview-the-demo-locally) and check the affected pages and languages.
-3. If you changed Markdown, check that relative links and anchors still resolve.
+3. If you changed Markdown, run the local link check. It needs only Node.js and does not make requests or modify any files.
+
+   ```sh
+   node scripts/check-doc-links.mjs
+   ```
+
+   The checker verifies relative file paths in single-line Markdown links, images, and reference definitions. It ignores fragments, including standalone anchors, and skips external URLs, root-relative URLs, fenced examples, and the generated `_site/` directory. It reports the file and line and exits nonzero on broken paths. Check anchors, raw HTML links, and renderer-specific syntax manually.
 
 Note: [`pages.yml`](.github/workflows/pages.yml) runs on pushes to `main` (for changes under `site/`, the two scripts, `assets/QuantGlean.png`, or the workflow itself) and on manual dispatch. It does not run on pull requests, so run the checks above locally.
 
