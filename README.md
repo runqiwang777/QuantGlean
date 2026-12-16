@@ -107,6 +107,8 @@ Return GitHub-renderable Markdown with source details and actionable next steps.
 
 Start with the [AQR trend-following case](examples/aqr-century-trend-following/README.md): it includes the source version, input prompt, quick read, detailed interpretation, evidence map, a filled hypothesis card, and reviewer notes. It is an authored demonstration; model outputs can vary with the assistant and source access.
 
+If you only have a report title, see the [missing-PDF example](examples/missing-pdf/README.md) for how to request the source and mark what cannot be established.
+
 This repository contains the skill, templates, and a small worked example. Your own research-note collection can be maintained separately.
 
 ## Disclaimer
