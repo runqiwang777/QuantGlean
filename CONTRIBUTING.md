@@ -13,7 +13,7 @@ QuantGlean is a research skill and analysis workflow. It is not a trading system
 | [`templates/`](templates/) | The reusable Alpha Hypothesis Card ([`alpha-hypothesis.md`](templates/alpha-hypothesis.md)) and its Chinese, Japanese, and Korean versions. |
 | [`examples/aqr-century-trend-following/`](examples/aqr-century-trend-following/) | The reviewed worked example: [`README.md`](examples/aqr-century-trend-following/README.md), [`README_CN.md`](examples/aqr-century-trend-following/README_CN.md), and [`SOURCE.md`](examples/aqr-century-trend-following/SOURCE.md) (source version and evidence map). |
 | [`site/`](site/) | Source of the buildless interactive demo: `index.html`, `app.js`, `locales.js`, `styles.css`, and [`README.md`](site/README.md). |
-| [`scripts/`](scripts/) | [`build-demo.mjs`](scripts/build-demo.mjs) builds the demo into `_site/`; [`demo-build.test.mjs`](scripts/demo-build.test.mjs) is its smoke test. |
+| [`scripts/`](scripts/) | [`build-demo.mjs`](scripts/build-demo.mjs) builds the demo into `_site/`; [`demo-build.test.mjs`](scripts/demo-build.test.mjs) is its smoke test. [`translation-fields.test.mjs`](scripts/translation-fields.test.mjs) checks that the four `SKILL` files and four hypothesis templates keep their shared fields. |
 | [`assets/`](assets/) | The poster image `QuantGlean.png`, used by the README and the demo. |
 | [`.github/workflows/pages.yml`](.github/workflows/pages.yml) | Workflow that tests, builds, and publishes the demo to GitHub Pages. |
 | `_site/` | Generated build output. It is listed in [`.gitignore`](.gitignore); do not commit it. |
@@ -54,10 +54,18 @@ The live demo is at <https://runqiwang777.github.io/QuantGlean/>. See [`site/REA
 
    It rebuilds `_site/` and checks that `index.html`, `app.js`, `styles.css`, `locales.js`, `assets/QuantGlean.png`, and `.nojekyll` are present.
 
-2. If you changed `site/` or `scripts/`, preview the demo using the [steps above](#preview-the-demo-locally) and check the affected pages and languages.
-3. If you changed Markdown, check that relative links and anchors still resolve.
+2. If you changed a `SKILL` file or a hypothesis template, run the translation field check:
 
-Note: [`pages.yml`](.github/workflows/pages.yml) runs on pushes to `main` (for changes under `site/`, the two scripts, `assets/QuantGlean.png`, or the workflow itself) and on manual dispatch. It does not run on pull requests, so run the checks above locally.
+   ```sh
+   node --test scripts/translation-fields.test.mjs
+   ```
+
+   It checks that each language version still has the core fields: source locator, evidence vs inference, limitations, unknown status, and validation status. It looks for short field labels and key phrases, not whole sentences, and names the file and field when one is missing. If you rename a field on purpose, update its marker in the test and check the other three languages.
+
+3. If you changed `site/` or `scripts/`, preview the demo using the [steps above](#preview-the-demo-locally) and check the affected pages and languages.
+4. If you changed Markdown, check that relative links and anchors still resolve.
+
+Note: [`pages.yml`](.github/workflows/pages.yml) runs on pushes to `main` (for changes under `site/`, the build script and its tests, `assets/QuantGlean.png`, or the workflow itself) and on manual dispatch. It does not run on pull requests, so run the checks above locally.
 
 ## Existing documentation
 
