@@ -13,7 +13,7 @@ QuantGlean is a research skill and analysis workflow. It is not a trading system
 | [`templates/`](templates/) | The reusable two-layer research note skeleton ([`research-note.md`](templates/research-note.md)) and the Alpha Hypothesis Card ([`alpha-hypothesis.md`](templates/alpha-hypothesis.md)) with its Chinese, Japanese, and Korean versions. |
 | [`examples/aqr-century-trend-following/`](examples/aqr-century-trend-following/) | The reviewed worked example: [`README.md`](examples/aqr-century-trend-following/README.md), [`README_CN.md`](examples/aqr-century-trend-following/README_CN.md), and [`SOURCE.md`](examples/aqr-century-trend-following/SOURCE.md) (source version and evidence map). |
 | [`site/`](site/) | Source of the buildless interactive demo: `index.html`, `app.js`, `locales.js`, `styles.css`, and [`README.md`](site/README.md). |
-| [`scripts/`](scripts/) | [`build-demo.mjs`](scripts/build-demo.mjs) builds the demo into `_site/`; [`demo-build.test.mjs`](scripts/demo-build.test.mjs) is its smoke test. |
+| [`scripts/`](scripts/) | [`build-demo.mjs`](scripts/build-demo.mjs) builds the demo into `_site/`; [`demo-build.test.mjs`](scripts/demo-build.test.mjs) is its smoke test. [`translation-fields.test.mjs`](scripts/translation-fields.test.mjs) checks shared fields across the four skills and hypothesis cards. |
 | [`assets/`](assets/) | The poster image `QuantGlean.png`, used by the README and the demo. |
 | [`.github/workflows/pages.yml`](.github/workflows/pages.yml) | Workflow that tests, builds, and publishes the demo to GitHub Pages. |
 | `_site/` | Generated build output. It is listed in [`.gitignore`](.gitignore); do not commit it. |
@@ -45,6 +45,9 @@ The live demo is at <https://runqiwang777.github.io/QuantGlean/>. See [`site/REA
 - **License:** the project is released under the [MIT License](LICENSE).
 
 ## Before opening a pull request
+
+When editing skills or hypothesis templates, run `node --test scripts/translation-fields.test.mjs`. Update the markers when renaming fields and check all four languages. The translation fields workflow runs on relevant pull requests and pushes to main.
+
 
 1. Run the smoke test, the same command the Pages workflow runs before deploying:
 
