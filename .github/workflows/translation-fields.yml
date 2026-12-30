@@ -1,0 +1,23 @@
+name: Check translation fields
+on:
+  pull_request:
+    paths:
+      - 'SKILL*.md'
+      - 'templates/**'
+      - 'scripts/translation-fields.test.mjs'
+      - '.github/workflows/translation-fields.yml'
+  push:
+    branches: [main]
+    paths:
+      - 'SKILL*.md'
+      - 'templates/**'
+      - 'scripts/translation-fields.test.mjs'
+      - '.github/workflows/translation-fields.yml'
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - run: node --test scripts/translation-fields.test.mjs
